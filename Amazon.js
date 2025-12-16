@@ -1,0 +1,47 @@
+const products = [
+    // 🔥 ELECTRONICS (15 Products)
+    {id:1, name:'Vibrant Gaming Laptop Pro', price:1299, img:'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500', category:'electronics'},
+    {id:2, name:'Wireless Headphones Ultra', price:249, img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500', category:'electronics'},
+    {id:3, name:'Smart Watch Series 10', price:399, img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', category:'electronics'},
+    {id:4, name:'4K Action Camera Pro', price:599, img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500', category:'electronics'},
+    {id:5, name:'Bluetooth Speaker RGB', price:149, img:'https://images.unsplash.com/photo-1618005182386-a1e0d9358b47?w=500', category:'electronics'},
+    {id:6, name:'Tablet Pro Max 2025', price:799, img:'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500', category:'electronics'},
+    {id:7, name:'Fitness Tracker Elite', price:199, img:'https://images.unsplash.com/photo-1517423440428-f122dbb2a501?w=500', category:'electronics'},
+    {id:8, name:'Drone Camera 4K Pro', price:499, img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500', category:'electronics'},
+    {id:9, name:'Gaming Mouse RGB', price:89, img:'https://images.unsplash.com/photo-1587829741303-2e3a7f3d8d57?w=500', category:'electronics'},
+    {id:10, name:'Mechanical Keyboard Pro', price:159, img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500', category:'electronics'},
+    {id:11, name:'Smart TV 65" OLED', price:1999, img:'https://images.unsplash.com/photo-1610945262588-185be9463b8e?w=500', category:'electronics'},
+    {id:12, name:'Wireless Charger Pad', price:49, img:'https://images.unsplash.com/photo-1603302576837-37561b2e9882?w=500', category:'electronics'},
+    {id:13, name:'Noise Cancelling Earbuds', price:179, img:'https://images.unsplash.com/photo-1579710039144-85d6bdffddc9?w=500', category:'electronics'},
+    {id:14, name:'Gaming Headset Pro', price:129, img:'https://images.unsplash.com/photo-1605141402659-2f5f5be5e2a6?w=500', category:'electronics'},
+    {id:15, name:'Portable SSD 2TB', price:299, img:'https://images.unsplash.com/photo-1585312289810-08a09ea46c7e?w=500', category:'electronics'},
+
+    // 👗 FASHION (15 Products)
+    {id:16, name:'Colorful Sneakers Premium', price:89, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500', category:'fashion'},
+    {id:17, name:'Summer Floral Dress', price:59, img:'https://images.unsplash.com/photo-1487222474749-6d22f09e2def?w=500', category:'fashion'},
+    {id:18, name:'Leather Jacket Classic', price:199, img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3133?w=500', category:'fashion'},
+    {id:19, name:'Designer Sunglasses Gold', price:129, img:'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=500', category:'fashion'},
+    {id:20, name:'Stylish Backpack Leather', price:79, img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500', category:'fashion'},
+    {id:21, name:'Streetwear Hoodie Oversize', price:69, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500', category:'fashion'},
+    {id:22, name:'Casual Polo Shirt', price:39, img:'https://images.unsplash.com/photo-1591370879151-6f0ff1fa0f9f?w=500', category:'fashion'},
+    {id:23, name:'High Heel Sandals', price:119, img:'https://images.unsplash.com/photo-1549576490-b0b4831e111f?w=500', category:'fashion'},
+    {id:24, name:'Watch Stainless Steel', price:249, img:'https://images.unsplash.com/photo-1523175335684-37898b6baf30?w=500', category:'fashion'},
+    {id:25, name:'Denim Jeans Slim Fit', price:79, img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500', category:'fashion'},
+    {id:26, name:'Sports Bra Premium', price:49, img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500', category:'fashion'},
+    {id:27, name:'Cap Adjustable Logo', price:29, img:'https://images.unsplash.com/photo-1570754498858-735b4ec84591?w=500', category:'fashion'},
+    {id:28, name:'Scarf Silk Premium', price:59, img:'https://images.unsplash.com/photo-1526506118088-74cf409cfeda?w=500', category:'fashion'},
+    {id:29, name:'Belt Leather Brown', price:45, img:'https://images.unsplash.com/photo-1536248140191-8f945274e2e7?w=500', category:'fashion'},
+    {id:30, name:'Loafers Italian Leather', price:159, img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500', category:'fashion'},
+
+    // 🏠 HOME (10 Products)
+    {id:31, name:'LED Desk Lamp Smart', price:49, img:'https://images.unsplash.com/photo-1536997451588-b164f7a75db7?w=500', category:'home'},
+    {id:32, name:'Cozy Throw Blanket', price:39, img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500', category:'home'},
+    {id:33, name:'Kitchen Mixer Pro', price:299, img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3133?w=500', category:'home'},
+    {id:34, name:'Wall Art Print Modern', price:29, img:'https://images.unsplash.com/photo-1578865500529-b4b84730ff3e?w=500', category:'home'},
+    {id:35, name:'Coffee Maker Espresso', price:179, img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500', category:'home'},
+    {id:36, name:'Luxury Area Rug', price:89, img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500', category:'home'},
+    {id:37, name:'Ceramic Dinner Set', price:129, img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3133?w=500', category:'home'},
+    {id:38, name:'Bookshelf Modern Oak', price:249, img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500', category:'home'},
+    {id:39, name:'Plant Pot Ceramic', price:35, img:'https://images.unsplash.com/photo-1552053831-71594a27632d?w=500', category:'home'},
+    {id:40, name:'Standing Lamp Gold', price:89, img:'https://images.unsplash.com/photo-1536997451588-b164f7a75db7?w=500', category:'home'}
+];

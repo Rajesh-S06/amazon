@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorShop - Amazon Inspired</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="Amazon.css">
+</head>
+<body>
+    <nav id="navbar">
+        <img src="https://via.placeholder.com/140x50/FF9900/232F3E?text=ColorShop" 
+             alt="Logo" onclick="goHome()" data-tooltip="Go to Home">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search colorful deals..." 
+                   oninput="searchProducts()" data-tooltip="Search products">
+            <span class="material-icons" data-tooltip="Search">search</span>
+        </div>
+        <div class="nav-icons">
+            <span class="material-icons" id="loginIcon" onclick="toggleLogin()" data-tooltip="Profile Menu">login</span>
+            <span class="material-icons" onclick="showPage('cart')" data-tooltip="View Cart">shopping_cart</span>
+            <span id="cartCount" data-tooltip="Cart Items">0</span>
+        </div>
+    </nav>
+
+    <!-- LOGIN PAGE (Starts Active) -->
+    <section id="login" class="page active">
+        <div class="hero-login">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <img src="https://via.placeholder.com/100x100/FF9900/white?text=CS" alt="ColorShop" style="border-radius:50%;">
+            </div>
+            <h1>Sign in to ColorShop</h1>
+            <p style="color:#666; margin-bottom:2rem;">Continue with your account</p>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Email or mobile phone number" required>
+                <input type="password" id="password" placeholder="Password" required style="margin-bottom:1rem;">
+                <button type="submit">Sign Up</button>
+            </form>
+            <div style="margin-top:2rem; text-align:center;">
+                <p><a href="#" onclick="showPage('signup')">Create your ColorShop account</a></p>
+                <p style="font-size:0.9rem; color:#666;">By continuing, you agree to our Conditions of Use and Privacy Notice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNUP PAGE -->
+    <section id="signup" class="page">
+        <div class="hero-login">
+            <h1>Create Account</h1>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <p style="text-align:center; margin-top:1rem;">Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+        </div>
+    </section>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page">
+        <div class="hero-banner">
+            <h1>Discover Vibrant Deals!</h1>
+            <p>Shop 100s of colorful products with fast delivery</p>
+        </div>
+        <div class="categories">
+            <div class="cat-card" onclick="filterCategory('all')">
+                <span class="material-icons">store</span> All
+            </div>
+            <div class="cat-card" onclick="filterCategory('electronics')">
+                <span class="material-icons">devices</span> Electronics
+            </div>
+            <div class="cat-card" onclick="filterCategory('fashion')">
+                <span class="material-icons">checkroom</span> Fashion
+            </div>
+            <div class="cat-card" onclick="filterCategory('home')">
+                <span class="material-icons">home</span> Home
+            </div>
+        </div>
+        <div id="productGrid" class="products-grid"></div>
+    </section>
+
+    <!-- CART PAGE - ENHANCED WITH PICTURES & ATTRACTIONS -->
+    <section id="cart" class="page">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+            <span class="material-icons" style="font-size: 3rem; color: #ff6b6b;">shopping_cart</span>
+            <h2 style="color: white; font-size: 2.5rem; margin: 0;">Your Shopping Cart</h2>
+        </div>
+        
+        <div id="cartItems" class="cart-items"></div>
+        
+        <div class="cart-promos" style="display: flex; gap: 1rem; margin: 2rem 0; flex-wrap: wrap; justify-content: center;">
+            <div class="promo-card" style="background: linear-gradient(45deg, #4ecdc4, #45b7d1); padding: 1rem 2rem; border-radius: 20px; color: white; text-align: center; box-shadow: 0 10px 20px rgba(78,205,196,0.3);">
+                <span class="material-icons" style="font-size: 2rem;">local_shipping</span>
+                <div><strong>FREE Shipping</strong></div>
+                <div style="font-size: 0.9rem;">Orders over $50</div>
+            </div>
+            <div class="promo-card" style="background: linear-gradient(45deg, #ff9ff3, #f368e0); padding: 1rem 2rem; border-radius: 20px; color: white; text-align: center; box-shadow: 0 10px 20px rgba(255,159,243,0.3);">
+                <span class="material-icons" style="font-size: 2rem;">local_offer</span>
+                <div><strong>10% OFF</strong></div>
+                <div style="font-size: 0.9rem;">First Order</div>
+            </div>
+            <div class="promo-card" style="background: linear-gradient(45deg, #f9ca24, #feca57); padding: 1rem 2rem; border-radius: 20px; color: #333; text-align: center; box-shadow: 0 10px 20px rgba(249,202,36,0.3);">
+                <span class="material-icons" style="font-size: 2rem;">verified</span>
+                <div><strong>Secure</strong></div>
+                <div style="font-size: 0.9rem;">Payment</div>
+            </div>
+        </div>
+        
+        <div class="cart-total">
+            <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 15px; margin-bottom: 1rem; color: white; text-align: center;">
+                <span class="material-icons" style="font-size: 1.5rem; vertical-align: middle;">savings</span>
+                <strong style="margin-left: 0.5rem;">Save $15.99 with Prime!</strong>
+            </div>
+            <h3>Total: $<span id="cartTotal">0</span></h3>
+            <button onclick="showPage('checkout')" style="font-size: 1.3rem; padding: 1.2rem 3rem; background: linear-gradient(45deg, #4ecdc4, #45b7d1); box-shadow: 0 10px 25px rgba(78,205,196,0.4);">
+                Proceed to Checkout →
+            </button>
+        </div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="checkout" class="page">
+        <h2>Checkout</h2>
+        <form id="checkoutForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="text" placeholder="Street Address" required>
+            <input type="text" placeholder="City, State ZIP" required>
+            <input type="text" placeholder="Phone Number" required>
+            <div class="total-preview">
+                <h3>Order Total: $<span id="checkoutTotal">0</span></h3>
+            </div>
+            <button type="submit">Place Order →</button>
+        </form>
+    </section>
+
+    <!-- ORDER TRACKING / PROFILE -->
+    <section id="tracking" class="page">
+        <h2>Your Orders</h2>
+        <div id="orderList" class="tracking-list"></div>
+    </section>
+
+    <script src="Amazon.js"></script>
+    <script src="Amazon1.js"></script>
+</body>
+</html>
